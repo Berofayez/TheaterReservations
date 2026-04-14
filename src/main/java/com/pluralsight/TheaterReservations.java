@@ -31,7 +31,18 @@ public class TheaterReservations {
 
     }
     static String createReservation(String name, LocalDate localDate,  int numberOfTicket){
-        String reservation = numberOfTicket + " ticket reserved for " + localDate + " under Johnson," + name;
+
+        int indexOfSpace = name.indexOf(" ");
+        String firstName = name.substring(0, indexOfSpace);
+        String lastName = name.substring(indexOfSpace + 1, name.length());
+
+        String reservation;
+        if (numberOfTicket == 1){
+             reservation = numberOfTicket + " ticket reserved for " + localDate + " under " + lastName + ", " + firstName;
+        } else {
+             reservation = numberOfTicket + " tickets reserved for " + localDate + " under " + lastName + ", " + firstName;
+        }
+
         return reservation;
     }
 }

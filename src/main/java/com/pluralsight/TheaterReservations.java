@@ -1,17 +1,37 @@
 package com.pluralsight;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+public class TheaterReservations {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        Scanner scanner = new Scanner(System.in);
+        DateTimeFormatter formatter;
+        formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        System.out.print("Please enter your name: ");
+        String name = scanner.nextLine().trim();
+
+        System.out.print("What date will you be coming (MM/dd/yyyy): ");
+        String date = scanner.nextLine().trim();
+
+        LocalDate reservationDate = LocalDate.parse(date, formatter);
+
+        System.out.print("How many tickets would you like? ");
+        int numberOfTickets = scanner.nextInt();
+
+        String reservation = createReservation(name, reservationDate, numberOfTickets);
+        System.out.println(reservation);
+
+
+
+
+    }
+    static String createReservation(String name, LocalDate localDate,  int numberOfTicket){
+        String reservation = numberOfTicket + " ticket reserved for " + localDate + " under Johnson," + name;
+        return reservation;
     }
 }
